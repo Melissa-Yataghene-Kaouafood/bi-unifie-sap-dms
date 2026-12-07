@@ -1,0 +1,3 @@
+Creation des dossier databricks et power bi et docs 
+
+C:\Users\Kf1231\OneDrive - kaouafood.dz\1-WORKSPACE-BI\2- RAPPORTS_BI\PROJETS\bi-unifie-sap-dms>mkdir  "databricks/bronze", "databricks/silver", "databricks/gold", "databricks/workflows","powerbi/modele_semantique", "powerbi/rapports", "docs"
