@@ -56,15 +56,25 @@ Types de commit : `feat` (nouveauté), `fix` (correction), `chore` (maintenance,
 
 En cas de secret commité par erreur : **le révoquer immédiatement** (nouveau token, nouveau mot de passe), puis prévenir le Resp. BI. Supprimer le fichier d'un commit suivant ne suffit pas, il reste dans l'historique.
 
-## 6. Environnements
+## 6. Environnements et dossiers Databricks
 
-| Environnement | Branche | Modification directe |
-|---|---|---|
-| bi_dev | `develop` et `feature/*` | Oui, via Git folder et branche feature |
-| bi_test | `release/*` | Non : déploiement ou Pull uniquement |
-| bi_prod | `main` | Non : déploiement ou Pull uniquement |
+Le projet utilise **un seul workspace Databricks**, avec **trois dossiers Git** et **trois catalogues Unity Catalog** (voir `docs/decision-architecture-databricks.md`).
 
-Toute promotion vers Test ou Prod suit le planning (tâches de type « Promotion Test » et « Promotion Prod ») et prévoit un plan de rollback.
+| Environnement | Dossier Databricks | Branche | Catalogue | Modification directe |
+|---|---|---|---|---|
+| Développement personnel | `Shared/bi/dev_<prenom>` | `feature/*` | catalogue dev | Oui : c'est là qu'on développe |
+| Dev partagé | `Shared/bi/bi_dev` | `develop` | catalogue dev | Non : **Pull** uniquement |
+| Test | `Shared/bi/bi_test` | `release/*` | catalogue test | Non : **Pull** uniquement |
+| Production | `Shared/bi/bi_prod` | `main` | catalogue prod | Non : **Pull** uniquement |
+
+Règles :
+- Chaque développeur a **son propre dossier** `dev_<prenom>` (Git folder avec sparse checkout `databricks`) et **son propre credential GitHub** (*Settings, Linked accounts*).
+- Dans le credential, l'identifiant est le **nom d'utilisateur GitHub**, pas l'e-mail. Le token expire : noter la date de renouvellement.
+- Le dossier `dev_<prenom>` reste sur `develop` entre deux tâches. Pour chaque tâche : **Pull**, **Create branch** `feature/<ID>-<nom>`, développer, **Commit & Push**, puis PR sur GitHub.
+- Après le merge d'une PR, un **Pull** met à jour `bi_dev`.
+- Le code ne contient **jamais de nom de catalogue en dur** : un paramètre `env` (dev, test, prod) choisit le catalogue.
+
+Toute promotion vers Test ou Prod suit le planning (tâches « Promotion Test » et « Promotion Prod ») et prévoit un plan de rollback.
 
 ## 7. Protection des branches
 
