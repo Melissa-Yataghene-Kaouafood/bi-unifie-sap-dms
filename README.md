@@ -14,8 +14,9 @@ bi-unifie-sap-dms/
 │   ├── gold/                   Stock théorique, écoulement, score, primes
 │   └── workflows/              Orchestration (jobs)
 ├── powerbi/
-│   ├── modele_semantique/      Modèle en étoile, mesures DAX, RLS
-│   └── rapports/               Rapport Pilotage IN / OUT, rapport Primes
+│   └── sap-dms/                Un dossier par projet
+│       ├── modele_semantique/  Modèle en étoile, mesures DAX, RLS
+│       └── rapports/           Rapport Pilotage IN / OUT, rapport Primes
 ├── docs/                       CDC, mappings, dictionnaire de données, guides
 ├── CONTRIBUTING.md             Règles de contribution
 └── README.md
@@ -39,7 +40,7 @@ Les branches `main` et `develop` ne reçoivent **que** des Pull Requests.
 - **Commits** : `feat(ID): ...`, `fix(ID): ...`, `chore(ID): ...`, `docs(ID): ...`.
 - **Tables Databricks** : `snake_case`, préfixées `bronze_`, `silver_` ou `gold_`.
 - **Notebooks** : format source (`.py`) plutôt qu'`.ipynb`, pour des comparaisons de versions lisibles.
-- **Power BI** : format **PBIP** (dossier de fichiers texte) plutôt que `.pbix`, pour pouvoir versionner le modèle et les rapports.
+- **Power BI** : un dossier par projet dans `powerbi/`, format **PBIP** (dossier de fichiers texte) plutôt que `.pbix`, pour pouvoir versionner le modèle et les rapports.
 
 ## Règles de sécurité
 
@@ -49,6 +50,8 @@ Les branches `main` et `develop` ne reçoivent **que** des Pull Requests.
 ## Documentation
 
 - [Guide Git, GitFlow et Databricks](docs/guide-git-databricks.md)
+- [Décision d'architecture](docs/decision-architecture-databricks.md)
+- [Procédure de promotion Power BI](docs/procedure-promotion-powerbi.md)
 - [Règles de contribution](CONTRIBUTING.md)
 
 ## Démarrage rapide
