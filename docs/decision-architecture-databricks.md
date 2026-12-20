@@ -90,3 +90,48 @@ Licence **Power BI Pro** : pas de capacité Premium, Premium Per User ou Fabric.
 ## Condition de révision
 
 Passer à une capacité Premium, PPU ou Fabric si le volume des modèles, le nombre de lecteurs ou le besoin d'automatisation (CI/CD de Power BI) l'exigent.
+
+---
+
+# CI/CD : GitHub Actions
+
+**Statut :** adoptée
+**Tâche du planning :** 0.12
+
+## Décision
+
+Les pipelines CI/CD utilisent **GitHub Actions**, et non Azure DevOps comme prévu au départ dans le planning. La ligne 0.12 devient : « Configuration des pipelines CI/CD GitHub Actions (Dev → Test → Prod) ».
+
+## Raisons
+
+- Le dépôt est déjà sur GitHub : un seul outil à administrer, pas de connexion supplémentaire à maintenir.
+- Le déploiement Databricks (mise à jour des dossiers Git et des jobs) s'automatise bien depuis GitHub Actions.
+
+## Périmètre
+
+| Partie | Automatisation |
+|---|---|
+| Databricks (notebooks, jobs) | Automatisée par GitHub Actions |
+| Power BI | **Manuelle** (licence Pro), voir `procedure-promotion-powerbi.md` |
+
+## Principes retenus
+
+| Événement GitHub | Action |
+|---|---|
+| PR vers `develop` | Contrôles automatiques (syntaxe, nommage, recherche de secrets) |
+| Merge dans `develop` | Mise à jour du dossier `bi_dev` |
+| Push sur `release/*` | Mise à jour du dossier `bi_test` |
+| Merge dans `main` | Mise à jour du dossier `bi_prod`, **après approbation** du Resp. BI |
+
+- Un seul workspace Databricks : « déployer » signifie mettre à jour les dossiers Git `bi_dev`, `bi_test` et `bi_prod` sur la bonne branche, puis les jobs, avec le paramètre `env` qui choisit le catalogue.
+- Les accès à Databricks se font par un **service principal**, jamais par un token personnel. Les secrets sont stockés dans des **environnements GitHub** distincts (dev, test, prod).
+
+## Points à vérifier avant la mise en place
+
+- Les règles d'approbation d'un environnement GitHub (relecteur obligatoire pour la Prod) dépendent du plan GitHub pour un dépôt privé.
+- Les exécuteurs GitHub doivent pouvoir joindre le workspace Databricks (pas de restriction réseau bloquante côté Azure).
+- Un service principal Databricks doit être créé, avec des droits limités par environnement.
+
+## Condition de révision
+
+Revenir à Azure DevOps ou en ajouter un si l'entreprise l'impose pour l'ensemble de ses projets, ou si les pipelines Power BI exigent un outil que GitHub Actions ne couvre pas.
