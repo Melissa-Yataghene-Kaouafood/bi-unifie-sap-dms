@@ -48,3 +48,45 @@ Passer à un workspace par environnement si l'une de ces situations se présente
 - un incident montre un risque réel d'impact de Dev sur Prod.
 
 Le code étant versionné dans Git et paramétré par `env`, ce changement consiste à recréer les dossiers dans les nouveaux workspaces, sans réécrire de code.
+
+---
+
+# Power BI : trois workspaces partagés entre projets
+
+**Statut :** adoptée
+
+## Décision
+
+Trois workspaces Power BI, **communs à tous les projets BI** de l'entreprise : `KF-BI-Dev`, `KF-BI-Test` et `KF-BI-Prod`. Chaque projet a son **dossier** dans chaque workspace (ici `SAP-DMS`).
+
+| Workspace | Usage | Branche source de la publication | Catalogue Databricks |
+|---|---|---|---|
+| `KF-BI-Dev` | Développement | `develop` ou `feature/*` | dev |
+| `KF-BI-Test` | Recette métier | `release/*` | test |
+| `KF-BI-Prod` | Production | `main` | prod |
+
+## Licence et conséquences
+
+Licence **Power BI Pro** : pas de capacité Premium, Premium Per User ou Fabric.
+- Pas de liaison Git du workspace : les fichiers PBIP sont versionnés dans le dépôt, depuis Power BI Desktop.
+- Pas de Deployment pipeline : la promotion Dev, Test, Prod est **manuelle** (voir `procedure-promotion-powerbi.md`).
+- Chaque lecteur a besoin d'une licence Pro.
+- À vérifier : taille maximale d'un modèle importé et nombre d'actualisations par jour, qui peuvent imposer le DirectQuery vers les tables Gold.
+
+## Conventions d'objets
+
+| Objet | Convention | Exemple |
+|---|---|---|
+| Workspace | `KF-BI-<Env>` | `KF-BI-Dev` |
+| Dossier de projet | Nom du projet | `SAP-DMS` |
+| Modèle sémantique | `sm_<projet>_<sujet>` | `sm_sapdms_ventes` |
+| Rapport | `<Projet> - <Rapport>` | `SAP-DMS - Pilotage IN OUT` |
+
+## Limites acceptées
+
+- Les droits sont partagés entre projets : un Contributor de `KF-BI-Dev` voit tous les projets. Un projet sensible (primes) peut justifier un workspace dédié ou des droits au niveau du rapport.
+- Avec Pro, un workspace publie en pratique une seule App : en Prod, partager les rapports directement ou par audience.
+
+## Condition de révision
+
+Passer à une capacité Premium, PPU ou Fabric si le volume des modèles, le nombre de lecteurs ou le besoin d'automatisation (CI/CD de Power BI) l'exigent.
