@@ -19,7 +19,7 @@ Un **seul workspace**, avec une séparation par **dossiers Git** et par **catalo
 | Test | `bi_test` | `release/*` | test |
 | Production | `bi_prod` | `main` | prod |
 
-Chaque catalogue contient les schémas `1-bronze_schema`, `2-silver_schema` et `3-gold_schema`. Catalogue dev : `1-dwh_kf_dev`. Catalogues test et prod : *noms à compléter*.
+Chaque catalogue contient les schémas `1_bronze_schema`, `2_silver_schema` et `3_gold_schema`. Catalogues : `1_dwh_kf_dev` (dev), `2_dwh_kf_test` (test), `3_dwh_kf_prod` (prod).
 
 ## Raison
 

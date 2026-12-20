@@ -99,7 +99,7 @@ Les étapes 1 à 4 et 6 se font dans Databricks. L'étape 5 se fait toujours sur
 | `bi_test` | `release/*` | test | Recette, **Pull** seulement |
 | `bi_prod` | `main` | prod | Production, **Pull** seulement |
 
-Chaque catalogue contient les schémas `1-bronze_schema`, `2-silver_schema` et `3-gold_schema`. Les noms de schémas sont identiques partout : le même notebook tourne dans chaque environnement en changeant seulement le catalogue, choisi par un paramètre `env`. En SQL, les noms commençant par un chiffre ou contenant un tiret s'écrivent entre accents graves.
+Chaque catalogue contient les schémas `1_bronze_schema`, `2_silver_schema` et `3_gold_schema`. Les noms de schémas sont identiques partout : le même notebook tourne dans chaque environnement en changeant seulement le catalogue, choisi par un paramètre `env`. En SQL, ces noms commencent par un chiffre : on les écrit entre accents graves.
 
 **Ne jamais modifier un notebook directement dans `bi_dev`, `bi_test` ou `bi_prod`.** Toute modification passe par une branche et une PR, sinon la traçabilité est perdue. Le déploiement automatique sera mis en place avec le CI/CD (tâche 0.12).
 
